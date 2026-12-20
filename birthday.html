@@ -101,6 +101,41 @@ article{background:linear-gradient(155deg,#7b2c47,#571d38 48%,#3c172f);border-co
 button,a{touch-action:manipulation}textarea{font-size:16px!important}#foil{touch-action:none}
 @media(max-width:760px),(pointer:coarse){.firefly svg{filter:drop-shadow(0 0 4px currentColor)}.firefly:nth-child(n+5){display:none}.scene .land{animation:none}.firefly b:after{animation:none}body:focus-within textarea{scroll-margin-bottom:20px}body:has(textarea:focus) #flutter,body:has(textarea:focus) #wind{visibility:hidden}}
 .pick{display:flex;align-items:flex-start;text-align:left;gap:10px;padding:14px 0;border-bottom:1px solid #ffffff30;overflow-wrap:anywhere}.pick input{flex:none;width:20px;height:20px;accent-color:#ff5681}#savePicked{margin-top:14px}summary{cursor:pointer;color:#ffdcac;padding:10px}
+.intro,.qa{padding:13px 16px;background:#28061d55;border-radius:18px;margin:10px 0;text-align:left;overflow-wrap:anywhere}.intro p{font:16px/1.48 system-ui;margin:10px 0}.intro h3{margin:0}summary{cursor:pointer;color:#ffdfad}.qa{white-space:pre-wrap}#next{white-space:normal}#delivery:empty{display:none}@media(max-width:760px),(max-height:740px){
+ header{padding:max(6px,env(safe-area-inset-top)) 15px 5px}
+ main{padding:2px 11px max(10px,env(safe-area-inset-bottom));min-height:calc(100svh - 56px)}
+ article{border-radius:22px}
+ article .inner{padding:clamp(13px,2.3svh,20px) 15px}
+ .line,.eyebrow{margin:0 0 8px;font-size:13px}
+ .newart{margin:-3px auto 5px;height:clamp(30px,5.5svh,46px)}
+ h2{margin:6px 0 12px;font-size:clamp(23px,6.5vw,29px);line-height:1.12}
+ p,.story{margin:8px 0;font-size:16px;line-height:1.36}
+ .opts{margin:10px 0 6px;gap:6px}
+ .opts button{padding:8px 12px;min-height:44px;line-height:1.22;gap:9px;border-radius:14px}
+ nav{margin-top:12px;gap:6px}nav button,nav .primary{min-height:45px;padding:9px 12px;line-height:1.25}
+ #hint:empty,#lesson:empty{display:none}
+ #lesson:not(:empty),.takeaway,.paper{margin:8px 0;padding:10px 12px;line-height:1.32}
+ .paper{font-size:19px}.takeaway{font-size:18px}
+ .draw{max-height:17svh;object-fit:contain;margin:6px auto}
+ .poem{font-size:clamp(17px,4.8vw,20px);line-height:1.31}.poem div{margin:6px auto}
+ .route{margin:8px 0;gap:2px 9px}.route span{font-size:15px;line-height:1.15;padding:4px 0;gap:3px}
+ .intro{padding:10px 12px;margin:8px auto}.intro p{margin:6px 0;font:15px/1.33 system-ui}.intro h3{font-size:20px}
+ .letter{padding:14px 15px}.letter p{font:17px/1.4 Georgia;margin:9px 0}.letter .stamp{font:italic 21px/1.18 Georgia}
+ .letter p:last-child{margin-bottom:0}
+ textarea{min-height:100px;height:18svh;padding:12px}
+ article[data-kind=end] .land,article[data-kind=poem] .land{max-height:20svh}
+ article[data-kind=end] .note{font-size:14px}
+ article[data-kind=quiz] .big{font-size:32px;margin:7px auto}
+}
+@media(max-height:690px) and (max-width:760px){
+ article .inner{padding:12px 13px}.line{margin-bottom:5px}
+ .route span{padding:2px 0;font-size:14px}.intro p{margin:4px 0}
+ article[data-kind=q] .newart{display:none}
+ article[data-kind=quiz] .draw{max-height:13svh}
+ article[data-kind=end] .land{max-height:14svh}
+ .letter p{font-size:16px;line-height:1.34}
+ .opts{gap:4px}nav{margin-top:8px}
+}
 </style></head><body><canvas id="sky" aria-hidden="true"></canvas><canvas id="bits" aria-hidden="true"></canvas>
 <header><div class="logo"><b>✧</b> Little Things</div><button id="music" aria-pressed="false"><span>♫</span> Music off</button></header><div id="testbar"></div><main id="app"></main>
 <script>
@@ -200,8 +235,8 @@ sec=6;quiz('Can he paint the flower red?',['Yes, he can','No, he has no red pain
 quiz('What colour can he paint it now?',['Red','Yellow','Blue'],2,'Blue! He can only use the colour he has.','paint','He still has only the blue paint. He picks up his brush.');
 lesson('What colours do people bring?',['The painter could only use the colour he had. People are a little like that, too.','Someone who is kind can make you feel cared for. Someone who often makes fun of you can hurt you, even when you’ve done nothing wrong.','Choose the people you spend time with carefully. Look for kindness, respect and loyalty.'],'The painter’s colours');
 sec=7;ask(11,12);quiz('Which odd number becomes even when you take away one letter?',['Three','Seven','Nine'],1,'Take the S out of SEVEN. You get EVEN!');
-poem(2,'Bas ek aur dua');sec=8;ask(13,14);page('review','Your thoughts');
-sec=9;page('envelope','A letter for Azzu');page('letter','Your letter');
+poem(2,'Bas ek aur dua');sec=8;ask(13,14);
+sec=9;page('envelope','A letter for Azzu');const letterPages=matchMedia('(max-width:760px), (max-height:740px)').matches?["<div class=\"letter\"><h2>Hey Azra,</h2><p>Also known as Jhumri Talaiya… Happy birthday once again!</p><p>Okay, I’ve got a new nickname for you. <em>Ruru.</em></p><p>What does it mean? Even I don’t know. Wait, let me think…</p><p>Yes! I got it.</p><p class=\"stamp\"><b>R</b>arely <b>U</b>nderstood,<br><b>R</b>eally <b>U</b>nforgettable.</p><p>How was that? I think it was pretty good.</p></div>","<div class=\"letter\"><p>Okay, I’ll admit it. You’re my favourite person in tuition to swap Saiki questions with.</p><p>And now, three things I really like about you. There are more, but let me think of my top three…</p><p>First, you’re funny. In a very Saiki way, of course. You know what I mean.</p><p>Second, I like how you always have a question ready. I really enjoy those Saiki questions you ask.</p><p>And third? You make me happy. Simple.</p></div>","<div class=\"letter\"><p>Okay, I’ll be serious for a minute.</p><p>I know you can do really well in life. You don’t need to worry about “Who will I marry?” or “What’s going to happen to me?” right now. You have time to figure all that out.</p><p>For now, ask yourself two things. What do I want to do? And why do I want to do it?</p></div>","<div class=\"letter\"><p>Once you know, work hard for it. Some people are born into rich families. Some are really, really lucky. You can’t plan on luck, but you can choose how much effort you put in.</p><p>When you’re successful, you might have a hundred people around you. But you’re the one who has to do the work to get there. I believe in you. I really think you can do something big for yourself.</p></div>","<div class=\"letter\"><p>And one last thing. Don’t keep chasing something you know won’t work out. Just because something feels good today doesn’t mean it’ll be good for you later.</p><p>Have a wonderful birthday, Azra, also known as Azzu, and now… Ruru!</p><p class=\"stamp\">Bye bye, see you next time.</p><p>Until then… your choice!</p></div>"]:[letter];letterPages.forEach((part,i)=>page('letter','Your letter',{part,i}));
 sec=10;page('end','One last thing, Ruru…');
 
 function art(kind){
@@ -263,8 +298,8 @@ for(let i=0;i<(mobile?36:75);i++){let a=i*28.4,x=(i*67)%w+Math.sin(a+t*2)*39,y=(
 if(t<(final?8:5))anim=requestAnimationFrame(frame);else c.clearRect(0,0,w,h)}
 anim=requestAnimationFrame(frame)}
 function blow(fire=true){wish=true;let d=$('dessert');if(fire){d.classList.add('out');fireShow()}else d.querySelector('.flame')?.remove();$('blow').outerHTML='<p class="wished" role="status">May your wish come true, Azzu!</p>'}
-function finish(){round++;transaction='';notice='';token='';answers=[];visited.clear();solved={};hearts.clear();wish=revealed=creator=false;sent='';pending=false;pos=0;$('testbar').innerHTML='';
-app.innerHTML='<article id="finale">'+land+'<div class="inner"><div class="eyebrow">29 December</div><h1>Happy Birthday,<br><em>Azzu!</em></h1><h3>Bye bye, Ruru. See you!</h3><button class="mini" onclick="fireShow(true)">Celebrate again</button><button class="ghost" onclick="login()">Back to the start</button></div></article>';landscape($('scene'));window.scrollTo(0,0);fireShow(true)}
+function completeBook(){agreed=false;round++;transaction='';notice='';token='';answers=[];visited.clear();solved={};hearts.clear();wish=revealed=creator=false;sent='';pending=false;pos=0;$('testbar').innerHTML='';
+app.innerHTML='<article id="finale">'+land+'<div class="inner"><div class="eyebrow">29 December</div><h1>Happy Birthday,<br><em>Azzu!</em></h1><h3>Bye bye, Ruru. See you!</h3><div id="saveIssue" role="status" hidden></div><button class="mini" onclick="fireShow(true)">Celebrate again</button><button class="ghost" onclick="login()">Back to the start</button></div></article>';landscape($('scene'));window.scrollTo(0,0);fireShow(true)}
 function drawing(kind,done){if(kind==='sketch'||kind==='paint'){
 let el=$('picture'),c=el.getContext('2d');el.width=900;el.height=390;c.scale(3,3);c.fillStyle='#fff2de';c.fillRect(0,0,300,130);c.lineWidth=1.5;c.strokeStyle='#312538';c.strokeRect(14,9,175,112);
 c.beginPath();c.moveTo(98,109);c.quadraticCurveTo(111,82,98,49);c.stroke();
@@ -310,7 +345,7 @@ function go(n){if(!pages[n])return;pos=n;let p=pages[n];if(p.sec>=0)visited.add(
 let html='',heading='<h2 tabindex="-1">'+p.title+'</h2>',hero='',next='Next',top='',opts='',group=sections[p.sec],early=n<2,trail='',pre='';
 if(!early&&group!==p.title)top='<div class="line"><span>'+group+'</span></div>';
 if(p.type==='welcome'){hero=land;heading='<div class="eyebrow">29 December</div><h1 tabindex="-1">'+p.title+'</h1>';html='<p>Happy birthday once again, Azzu!<br>I’ve got a little surprise for you.</p>';next='Open my birthday book'}
-if(p.type==='map'){html='<div class="route">'+sections.map((s,i)=>'<span style="--n:'+i+'"><b>'+['☾','❀','♡','×','✧','◇','✎','✦','☆','✉','♥'][i]+'</b>'+s+'</span>').join('')+'</div><p class="note">Answer each question to continue. Your answers stay here unless you choose to share them with your teacher before the letter.</p>';next='Let’s begin'}
+if(p.type==='map'){html='<div class="route">'+sections.map((s,i)=>'<span style="--n:'+i+'"><b>'+['☾','❀','♡','×','✧','◇','✎','✦','☆','✉','♥'][i]+'</b>'+s+'</span>').join('')+'</div><div class="intro"><h3>Before we begin…</h3><p>Take your time and enjoy every little moment. There are no right or wrong answers.</p></div>';next='let’s begin'}
 if(p.type==='q'){pre=jewel+'<div class="eyebrow">Question '+(p.q+1)+' of 14</div>';let o=questions[p.q][1];html=o?'<div class="opts">'+o.split('|').map((s,i)=>'<button aria-pressed="'+(answers[p.q]===s)+'" onclick="choose('+i+')">'+s+'</button>').join('')+'</div>':'<textarea maxlength="1200" aria-label="'+esc(p.title)+'" placeholder="Write your answer here…" required oninput="answers['+p.q+']=this.value;validateStep()">'+esc(answers[p.q]||'')+'</textarea>';html+='<small id="hint" role="status"></small>';
 if(p.q===13)next='Move to next section'}
 if(p.type==='poem'){hero=land;pre='<div class="eyebrow">Shayari</div>';html='<div class="poem">'+poems[p.i].map(x=>'<div>'+x+'</div>').join('')+'</div><div class="flourish">· ✧ ·</div>'}
@@ -319,14 +354,14 @@ if(p.type==='hunt'){html='<p>Tap the three hearts hidden by the lake. Take as lo
 if(p.type==='scratch'){html='<div class="scratch"><div class="poem">'+poems[1].map(x=>'<div>'+x+'</div>').join('')+'</div>'+(revealed?'':'<canvas id="foil"></canvas>')+'</div>'+(revealed?'':'<button id="reveal" onclick="reveal()">Show my shayari</button>')}
 if(p.type==='quiz'){pre=(p.art==='emoji'?'<div class="big">🚗 🎶 🫶 🏔️</div>':p.art==='math'?jewel:p.art?picture:'<div class="flourish">✧</div>')+(p.story?'<p class="story">'+p.story+'</p>':'');html='<div class="opts">'+p.opts.map((x,i)=>'<button aria-pressed="'+(solved[n]===i)+'" onclick="solve('+i+')">'+x+'</button>').join('')+'</div><div id="lesson" role="status">'+(solved[n]===p.correct?p.lesson:'')+'</div>';if(solved[n]===undefined)html+='<small id="hint" role="status"></small>'}
 if(p.type==='lesson'){pre='<div class="paper">'+p.tag+'</div>';html='<p class="story">'+p.lines[0]+'</p><p>'+p.lines[1]+'</p><div class="takeaway">'+p.lines[2]+'</div>'}
-if(p.type==='review'){html=reviewAnswers();next='Open the envelope'}
+
 if(p.type==='envelope'){html=picture+'<p>I’ve got a new nickname for you.</p>';next='Open my letter'}
-if(p.type==='letter'){html=letter;heading='';next='One last thing'}
+if(p.type==='letter'){html=p.part;heading='';top='<div class="line" tabindex="-1"><span>Your letter · '+(p.i+1)+' / '+letterPages.length+'</span></div>';next=p.i===letterPages.length-1?'One last thing':'Next page'}
 if(p.type==='end'){hero=land;html='<p>I always ask you, “You don’t have a brain, do you?” Remember?</p><p>Do you know why I say that?</p><div class="poem">Because you make people happy without even thinking.<br><br>For that, you don’t need a brain. You have a heart that’s smarter than a brain.</div><h3>Happy birthday, Azzu! See you!</h3>';next='Finish'}
 let target=n+1;
-app.innerHTML=`<article class="${early?'cover':''}">${!early?'<div class="bar"><i style="width:'+100*(n+1)/pages.length+'%"></i></div>':''}${hero}<div class="inner">${top+pre+heading+html}<nav>${n?'<button class="plain" onclick="go('+(n-1)+')">Back</button>':''}<button class="primary" id="next">${next}</button></nav></div></article>`;
-validateStep();if(p.type==='review')updateShare();
-$('next').onclick=()=>{if(validateStep()){if(p.type==='end')finish();else go(target)}};
+app.innerHTML=`<article data-kind="${p.type}" class="${early?'cover':''}">${!early?'<div class="bar"><i style="width:'+100*(n+1)/pages.length+'%"></i></div>':''}${hero}<div class="inner">${top+pre+heading+html}<nav>${n?'<button class="plain" onclick="go('+(n-1)+')">Back</button>':''}<button class="primary" id="next">${next}</button></nav></div></article>`;
+validateStep();if(p.type==='end')mountFinish();
+$('next').onclick=()=>{if(validateStep()){if(p.type==='map')agreed=true;if(p.type==='end')finish();else go(target)}};
 if($('scene'))landscape($('scene'),p.i||0);if($('picture'))drawing(p.art||p.type,solved[n]===p.correct);if($('foil'))scratch();if($('blow')&&wish)blow(false);
 document.querySelectorAll('.opts button').forEach((b,i)=>b.style.setProperty('--o',i));
 if(['welcome','end'].includes(p.type))celebrate();window.scrollTo(0,0);app.querySelector('[tabindex]')?.focus({preventScroll:true})}
@@ -341,34 +376,41 @@ function choose(i){let q=pages[pos].q,v=questions[q][1].split('|')[i];answers[q]
 function solve(i){let p=pages[pos],yes=i===p.correct;solved[pos]=i;document.querySelectorAll('.opts button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('lesson').textContent=yes?p.lesson:'Try again. Pick another answer.';validateStep();if(p.art==='paint')drawing('paint',yes);if(yes)celebrate()}
 function found(i,b){hearts.add(i);b.textContent='✦';$('count').textContent=hearts.size===3?'All three! You’ve got an eye for little details.':hearts.size+' of 3 found';if(hearts.size===3)celebrate()}
 const endpoint="https://script.google.com/macros/s/AKfycbwNj8tFFnAviXehyoD9OmvYbwkKivBS60XrrD522F_vqkRvSZpGJ50yLhsrKwP8ytywoQ/exec";
+let agreed=false;
 let transaction='',notice='',round=0;
-function reviewAnswers(){
- return '<p>Your letter is ready. You can open it without sharing anything.</p><details><summary>Choose answers to share</summary><p class="note">Only the answers you tick will go to your teacher’s Google Doc. Leave anything personal unticked.</p>'+
- questions.map(([q],i)=>'<label class="pick"><input type="checkbox" name="pick" value="'+i+'"><span><strong>'+esc(q)+'</strong><br>'+esc(answers[i]||'')+'</span></label>').join('')+
- '<button class="mini" id="savePicked" disabled>Share selected answers with my teacher</button></details><p id="saveNotice" class="note" role="status"></p>'
+function mountFinish(){
+ $('next').parentElement.insertAdjacentHTML('beforebegin','<p class="note"></p><p id="delivery" role="status"></p>');
 }
-function updateShare(){
- const b=$('savePicked');if(!b)return;
- const checks=[...document.querySelectorAll('input[name=pick]')];
- for(const c of checks){c.disabled=!!sent||pending;c.onchange=updateShare}
- b.disabled=!!sent||pending||!checks.some(c=>c.checked);b.onclick=shareSelected;
- $('saveNotice').textContent=sent||(pending?'Saving… You can keep reading.':notice)
-}
-async function shareSelected(){
- if(sent||pending)return;
- const items=[...document.querySelectorAll('input[name=pick]:checked')].map(c=>[Number(c.value),answers[Number(c.value)]]);
- if(!items.length)return;
- if(!transaction)transaction=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
- const id=transaction,session=round,ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
- pending=true;updateShare();
- try{
- const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({id,consent:true,items}),signal:ctrl.signal,keepalive:true});
- const reply=await res.json();
- if(session!==round)return;
- if(!res.ok||!reply.ok||reply.id!==id)throw Error();
- sent=reply.duplicate?'Your earlier selection was already saved. No new answers were sent.':'Your selected answers were saved in Google Docs.';
- }catch(e){if(session===round)notice='Couldn’t confirm the save. You can retry or open your letter.'}
- finally{clearTimeout(timer);if(session===round){pending=false;updateShare()}}
+async function finish(){
+ if(pending)return;
+ if(!agreed){$('delivery').textContent='Please start again and read the sharing notice.';return}
+ const items=questions.map((q,i)=>[i,answers[i]]);
+ const out=$('delivery'),btn=$('next');
+ if(items.some(([,a])=>!a?.trim())){out.textContent='Please go back and check your answers.';return}
+ const consent=agreed;
+ btn.disabled=true;
+ completeBook();
+ const issue=$('saveIssue');
+ let id,busy=false,done=false;
+ async function deliver(){
+  if(busy||done)return;
+  busy=true;issue.hidden=true;issue.textContent='';
+  let timer;
+  try{
+   if(!id)id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+   const controller=new AbortController();
+   timer=setTimeout(()=>controller.abort(),30000);
+   const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({id,consent,items}),signal:controller.signal,keepalive:true});
+   const reply=JSON.parse(await res.text());
+   if(!res.ok||reply.ok!==true||reply.id!==id)throw Error('No confirmation');
+   done=true;
+  }catch(e){
+   if(!issue.isConnected)return;
+   issue.innerHTML='<p>Google didn’t confirm the save.</p><button type="button" class="mini">Retry save</button>';
+   issue.querySelector('button').onclick=deliver;issue.hidden=false;
+  }finally{clearTimeout(timer);busy=false}
+ }
+ return deliver();
 }
 
 login();
