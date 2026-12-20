@@ -100,7 +100,7 @@ article{background:linear-gradient(155deg,#7b2c47,#571d38 48%,#3c172f);border-co
 
 button,a{touch-action:manipulation}textarea{font-size:16px!important}#foil{touch-action:none}
 @media(max-width:760px),(pointer:coarse){.firefly svg{filter:drop-shadow(0 0 4px currentColor)}.firefly:nth-child(n+5){display:none}.scene .land{animation:none}.firefly b:after{animation:none}body:focus-within textarea{scroll-margin-bottom:20px}body:has(textarea:focus) #flutter,body:has(textarea:focus) #wind{visibility:hidden}}
-#online{display:block;text-decoration:none;text-align:center;color:white;padding:14px 12px;background:linear-gradient(135deg,#eb365a,#ad103a);border-radius:32px;font-weight:bold;margin:12px 0}#local{margin:0 auto 12px;display:block}
+.pick{display:flex;align-items:flex-start;text-align:left;gap:10px;padding:14px 0;border-bottom:1px solid #ffffff30;overflow-wrap:anywhere}.pick input{flex:none;width:20px;height:20px;accent-color:#ff5681}#savePicked{margin-top:14px}summary{cursor:pointer;color:#ffdcac;padding:10px}
 </style></head><body><canvas id="sky" aria-hidden="true"></canvas><canvas id="bits" aria-hidden="true"></canvas>
 <header><div class="logo"><b>✧</b> Little Things</div><button id="music" aria-pressed="false"><span>♫</span> Music off</button></header><div id="testbar"></div><main id="app"></main>
 <script>
@@ -263,7 +263,7 @@ for(let i=0;i<(mobile?36:75);i++){let a=i*28.4,x=(i*67)%w+Math.sin(a+t*2)*39,y=(
 if(t<(final?8:5))anim=requestAnimationFrame(frame);else c.clearRect(0,0,w,h)}
 anim=requestAnimationFrame(frame)}
 function blow(fire=true){wish=true;let d=$('dessert');if(fire){d.classList.add('out');fireShow()}else d.querySelector('.flame')?.remove();$('blow').outerHTML='<p class="wished" role="status">May your wish come true, Azzu!</p>'}
-function finish(){token='';answers=[];visited.clear();solved={};hearts.clear();wish=revealed=creator=false;sent='';pending=false;pos=0;$('testbar').innerHTML='';
+function finish(){round++;transaction='';notice='';token='';answers=[];visited.clear();solved={};hearts.clear();wish=revealed=creator=false;sent='';pending=false;pos=0;$('testbar').innerHTML='';
 app.innerHTML='<article id="finale">'+land+'<div class="inner"><div class="eyebrow">29 December</div><h1>Happy Birthday,<br><em>Azzu!</em></h1><h3>Bye bye, Ruru. See you!</h3><button class="mini" onclick="fireShow(true)">Celebrate again</button><button class="ghost" onclick="login()">Back to the start</button></div></article>';landscape($('scene'));window.scrollTo(0,0);fireShow(true)}
 function drawing(kind,done){if(kind==='sketch'||kind==='paint'){
 let el=$('picture'),c=el.getContext('2d');el.width=900;el.height=390;c.scale(3,3);c.fillStyle='#fff2de';c.fillRect(0,0,300,130);c.lineWidth=1.5;c.strokeStyle='#312538';c.strokeRect(14,9,175,112);
@@ -275,17 +275,13 @@ dot(c,98,52,8,'#312538');c.fillStyle='#14429e';c.fillRect(211,72,55,35);c.beginP
 
 const land='<div class="scene"><i class="meteor"></i><i class="meteor second"></i><canvas class="land" id="scene" role="img" aria-label="Moonlight, mountains and flowers"></canvas>'+('<img class="wing" alt="" src="'+moth+'">').repeat(3)+'</div>',picture='<canvas class="draw" id="picture" aria-hidden="true"></canvas>';
 function login(){
-app.innerHTML=`<article class="cover lock">${land}<div class="inner"><div class="eyebrow">29 December</div><h1>For <em>Azzu</em></h1><p>There’s a little surprise waiting for you.</p><a href="https://script.google.com/macros/s/AKfycbwNj8tFFnAviXehyoD9OmvYbwkKivBS60XrrD522F_vqkRvSZpGJ50yLhsrKwP8ytywoQ/exec" target="_top" id="online">Open my surprise →</a><button id="local" class="ghost">Play offline</button><div class="note">Online, you can choose to share your answers with your teacher. Offline, they stay on this page.</div></div></article>`;
-landscape($('scene'));$('local').onclick=offlineLogin;
-}
-function offlineLogin(){
-app.innerHTML=`<article class="cover lock">${land}<div class="inner"><div class="eyebrow">29 December</div><h1>For <em>Azzu</em></h1><p>There’s a little surprise waiting for you.</p><label for="pinInput" class="note">Enter your four-digit code</label><div id="codebox"><input type="text" id="pinInput" aria-describedby="err" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="4"><div aria-hidden="true" id="dots"><i></i><i></i><i></i><i></i></div></div><div id="err" role="alert"></div><button id="unlock" type="button" class="primary wide">Unlock my surprise</button>${testing?'<button class="ghost" id="tester">Creator test · Fill sample answers</button>':''}</div></article>`;
+app.innerHTML=`<article class="cover lock">${land}<div class="inner"><div class="eyebrow">29 December</div><h1>For <em>Azzu</em></h1><p>There’s a little surprise waiting for you.</p><label for="pinInput" class="note">Enter your four-digit code</label><div id="codebox"><input type="text" id="pinInput" aria-describedby="err" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="4"><div aria-hidden="true" id="dots"><i></i><i></i><i></i><i></i></div></div><div id="err" role="alert"></div><button id="unlock" type="button" class="primary wide">Open my surprise</button>${testing?'<button class="ghost" id="tester">Creator test · Fill sample answers</button>':''}</div></article>`;
 const field=$('pinInput'),unlock=$('unlock'),box=$('codebox'),err=$('err'),dots=[...$('dots').children];let timer,waiting=false,timeout;
 function draw(){
  dots.forEach((el,i)=>{el.textContent=field.value[i]?'●':'·';el.classList.toggle('filled',i<field.value.length);el.classList.toggle('now',i===field.value.length)});
 }
 function fail(msg='Wrong code. Please try again.'){
- clearTimeout(timer);clearTimeout(timeout);waiting=false;unlock.disabled=false;unlock.textContent='Unlock my surprise';field.readOnly=false;
+ clearTimeout(timer);clearTimeout(timeout);waiting=false;unlock.disabled=false;unlock.textContent='Open my surprise';field.readOnly=false;
  field.value='';err.textContent=msg;field.setAttribute('aria-invalid','true');draw();field.focus({preventScroll:true});if(!reduce&&box.animate)box.animate([0,-6,6,-4,4,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:320});
 }
 function check(){
@@ -314,7 +310,7 @@ function go(n){if(!pages[n])return;pos=n;let p=pages[n];if(p.sec>=0)visited.add(
 let html='',heading='<h2 tabindex="-1">'+p.title+'</h2>',hero='',next='Next',top='',opts='',group=sections[p.sec],early=n<2,trail='',pre='';
 if(!early&&group!==p.title)top='<div class="line"><span>'+group+'</span></div>';
 if(p.type==='welcome'){hero=land;heading='<div class="eyebrow">29 December</div><h1 tabindex="-1">'+p.title+'</h1>';html='<p>Happy birthday once again, Azzu!<br>I’ve got a little surprise for you.</p>';next='Open my birthday book'}
-if(p.type==='map'){html='<div class="route">'+sections.map((s,i)=>'<span style="--n:'+i+'"><b>'+['☾','❀','♡','×','✧','◇','✎','✦','☆','✉','♥'][i]+'</b>'+s+'</span>').join('')+'</div><p class="note">Answer each question to continue. Your answers stay on this page and clear when you finish or reload.</p>';next='Let’s begin'}
+if(p.type==='map'){html='<div class="route">'+sections.map((s,i)=>'<span style="--n:'+i+'"><b>'+['☾','❀','♡','×','✧','◇','✎','✦','☆','✉','♥'][i]+'</b>'+s+'</span>').join('')+'</div><p class="note">Answer each question to continue. Your answers stay here unless you choose to share them with your teacher before the letter.</p>';next='Let’s begin'}
 if(p.type==='q'){pre=jewel+'<div class="eyebrow">Question '+(p.q+1)+' of 14</div>';let o=questions[p.q][1];html=o?'<div class="opts">'+o.split('|').map((s,i)=>'<button aria-pressed="'+(answers[p.q]===s)+'" onclick="choose('+i+')">'+s+'</button>').join('')+'</div>':'<textarea maxlength="1200" aria-label="'+esc(p.title)+'" placeholder="Write your answer here…" required oninput="answers['+p.q+']=this.value;validateStep()">'+esc(answers[p.q]||'')+'</textarea>';html+='<small id="hint" role="status"></small>';
 if(p.q===13)next='Move to next section'}
 if(p.type==='poem'){hero=land;pre='<div class="eyebrow">Shayari</div>';html='<div class="poem">'+poems[p.i].map(x=>'<div>'+x+'</div>').join('')+'</div><div class="flourish">· ✧ ·</div>'}
@@ -323,13 +319,13 @@ if(p.type==='hunt'){html='<p>Tap the three hearts hidden by the lake. Take as lo
 if(p.type==='scratch'){html='<div class="scratch"><div class="poem">'+poems[1].map(x=>'<div>'+x+'</div>').join('')+'</div>'+(revealed?'':'<canvas id="foil"></canvas>')+'</div>'+(revealed?'':'<button id="reveal" onclick="reveal()">Show my shayari</button>')}
 if(p.type==='quiz'){pre=(p.art==='emoji'?'<div class="big">🚗 🎶 🫶 🏔️</div>':p.art==='math'?jewel:p.art?picture:'<div class="flourish">✧</div>')+(p.story?'<p class="story">'+p.story+'</p>':'');html='<div class="opts">'+p.opts.map((x,i)=>'<button aria-pressed="'+(solved[n]===i)+'" onclick="solve('+i+')">'+x+'</button>').join('')+'</div><div id="lesson" role="status">'+(solved[n]===p.correct?p.lesson:'')+'</div>';if(solved[n]===undefined)html+='<small id="hint" role="status"></small>'}
 if(p.type==='lesson'){pre='<div class="paper">'+p.tag+'</div>';html='<p class="story">'+p.lines[0]+'</p><p>'+p.lines[1]+'</p><div class="takeaway">'+p.lines[2]+'</div>'}
-if(p.type==='review'){html='<p>You’ve answered all 14 questions. Your letter is ready.</p>';next='Open the envelope'}
+if(p.type==='review'){html=reviewAnswers();next='Open the envelope'}
 if(p.type==='envelope'){html=picture+'<p>I’ve got a new nickname for you.</p>';next='Open my letter'}
 if(p.type==='letter'){html=letter;heading='';next='One last thing'}
 if(p.type==='end'){hero=land;html='<p>I always ask you, “You don’t have a brain, do you?” Remember?</p><p>Do you know why I say that?</p><div class="poem">Because you make people happy without even thinking.<br><br>For that, you don’t need a brain. You have a heart that’s smarter than a brain.</div><h3>Happy birthday, Azzu! See you!</h3>';next='Finish'}
 let target=n+1;
 app.innerHTML=`<article class="${early?'cover':''}">${!early?'<div class="bar"><i style="width:'+100*(n+1)/pages.length+'%"></i></div>':''}${hero}<div class="inner">${top+pre+heading+html}<nav>${n?'<button class="plain" onclick="go('+(n-1)+')">Back</button>':''}<button class="primary" id="next">${next}</button></nav></div></article>`;
-validateStep();
+validateStep();if(p.type==='review')updateShare();
 $('next').onclick=()=>{if(validateStep()){if(p.type==='end')finish();else go(target)}};
 if($('scene'))landscape($('scene'),p.i||0);if($('picture'))drawing(p.art||p.type,solved[n]===p.correct);if($('foil'))scratch();if($('blow')&&wish)blow(false);
 document.querySelectorAll('.opts button').forEach((b,i)=>b.style.setProperty('--o',i));
@@ -344,5 +340,36 @@ function validateStep(){
 function choose(i){let q=pages[pos].q,v=questions[q][1].split('|')[i];answers[q]=v;validateStep();document.querySelectorAll('.opts button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j&&!!answers[q]))}
 function solve(i){let p=pages[pos],yes=i===p.correct;solved[pos]=i;document.querySelectorAll('.opts button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('lesson').textContent=yes?p.lesson:'Try again. Pick another answer.';validateStep();if(p.art==='paint')drawing('paint',yes);if(yes)celebrate()}
 function found(i,b){hearts.add(i);b.textContent='✦';$('count').textContent=hearts.size===3?'All three! You’ve got an eye for little details.':hearts.size+' of 3 found';if(hearts.size===3)celebrate()}
+const endpoint="https://script.google.com/macros/s/AKfycbwNj8tFFnAviXehyoD9OmvYbwkKivBS60XrrD522F_vqkRvSZpGJ50yLhsrKwP8ytywoQ/exec";
+let transaction='',notice='',round=0;
+function reviewAnswers(){
+ return '<p>Your letter is ready. You can open it without sharing anything.</p><details><summary>Choose answers to share</summary><p class="note">Only the answers you tick will go to your teacher’s Google Doc. Leave anything personal unticked.</p>'+
+ questions.map(([q],i)=>'<label class="pick"><input type="checkbox" name="pick" value="'+i+'"><span><strong>'+esc(q)+'</strong><br>'+esc(answers[i]||'')+'</span></label>').join('')+
+ '<button class="mini" id="savePicked" disabled>Share selected answers with my teacher</button></details><p id="saveNotice" class="note" role="status"></p>'
+}
+function updateShare(){
+ const b=$('savePicked');if(!b)return;
+ const checks=[...document.querySelectorAll('input[name=pick]')];
+ for(const c of checks){c.disabled=!!sent||pending;c.onchange=updateShare}
+ b.disabled=!!sent||pending||!checks.some(c=>c.checked);b.onclick=shareSelected;
+ $('saveNotice').textContent=sent||(pending?'Saving… You can keep reading.':notice)
+}
+async function shareSelected(){
+ if(sent||pending)return;
+ const items=[...document.querySelectorAll('input[name=pick]:checked')].map(c=>[Number(c.value),answers[Number(c.value)]]);
+ if(!items.length)return;
+ if(!transaction)transaction=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+ const id=transaction,session=round,ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+ pending=true;updateShare();
+ try{
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({id,consent:true,items}),signal:ctrl.signal,keepalive:true});
+ const reply=await res.json();
+ if(session!==round)return;
+ if(!res.ok||!reply.ok||reply.id!==id)throw Error();
+ sent=reply.duplicate?'Your earlier selection was already saved. No new answers were sent.':'Your selected answers were saved in Google Docs.';
+ }catch(e){if(session===round)notice='Couldn’t confirm the save. You can retry or open your letter.'}
+ finally{clearTimeout(timer);if(session===round){pending=false;updateShare()}}
+}
+
 login();
 </script></body></html>
