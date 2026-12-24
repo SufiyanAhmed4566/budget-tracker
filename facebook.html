@@ -10,9 +10,28 @@
 
 .caption-box{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}.caption-box .field{font-size:13px}.caption-input,.photo-layout .caption-input{flex:none;min-height:124px;background:white}.caption-box .actions{gap:8px}.caption-status{font-size:11px;color:var(--green)}.caption-status.error{color:#a63325}#photoPrompt{flex:none;min-height:310px}.caption-archive{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.caption-entry{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--paper);min-width:0}.caption-entry h3{font-size:16px}.caption-entry textarea{background:white;min-height:118px}.archive-empty{padding:24px 12px;color:var(--muted);text-align:center;grid-column:1/-1}.caption-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.caption-tools input{flex:1;min-width:140px}.caption-footnote{color:var(--muted);font-size:12px;margin-top:12px}.tabs button{min-width:0}@media(max-width:680px){.caption-archive{grid-template-columns:1fr}.tabs button{font-size:12px;padding:10px 5px}#photoPrompt{min-height:245px}.photo-layout .caption-input{min-height:124px}}
 </style>
-</head><body><main>
+<style>
+#bank{margin:12px 0 18px;padding:14px 18px;background:#edf4ee;border:1px solid #d1e1d6;border-radius:14px}
+#bank summary{cursor:pointer;font-weight:700;color:#28533f}
+#bank summary small{font-weight:400;display:inline-block;margin-left:8px}
+#bank textarea{height:310px;background:white}
+#bank select{margin:10px 0}
+.reel .seed{min-height:52px;height:56px;background:white}
+.reel .brief{height:185px;line-height:1.55}
+.arc{font-size:14px;font-weight:650;color:#356b55;margin:10px 0}
+dialog{width:min(840px,94vw);border:none;border-radius:16px;background:var(--paper);color:var(--ink);padding:20px}
+dialog::backdrop{background:#29241999}
+dialog textarea{height:62vh;font-size:15px}
+#reels .actions{flex-wrap:wrap}
+</style></head><body><main>
 <header><div class="brand"><div class="logo" aria-hidden="true">🐾</div><div><h1>The Wagging Chapter</h1><p class="sub">Reels & photos · Every tail has a story.</p></div></div><div class="date"><strong id="todayDate"></strong>India time (IST)</div></header>
 <nav class="tabs no-print" aria-label="Planner sections"><button id="reelTab" aria-selected="true" aria-controls="reelView">Reels · 2/day</button><button id="photoTab" aria-selected="false" aria-controls="photoView">Photos · 1/day</button><button id="captionTab" aria-selected="false" aria-controls="captionView">Saved captions</button></nav><div id="reelView"><div class="stats"><div class="stat"><b>2</b><span>Reels per day</span></div><div class="stat"><b>14</b><span>Reels per week</span></div><div class="stat"><b>8</b><span>Content categories</span></div></div>
+<details id="bank" class="no-print"><summary>Prompt library <small>Master prompt + 8 categories</small></summary>
+<p class="muted">Browse each prompt separately. The daily cards below already combine the master prompt, category, timing and your notes.</p>
+<select id="choose" aria-label="Prompt library selection"></select>
+<textarea id="bankText" readonly aria-label="Selected prompt"></textarea>
+<div class="actions"><button class="primary" id="bankCopy">Copy selection</button><button id="allCopy">Copy entire library</button></div></details>
+<dialog id="viewer"><div class="sectionhead"><h2 id="viewTitle">Full prompt</h2><button id="closeView">Close</button></div><textarea readonly id="fullText" aria-label="Full prompt"></textarea><button class="primary" id="fullCopy">Copy full prompt</button></dialog>
 <section aria-label="Daily planner"><div class="sectionhead"><h2 id="dailyTitle">Today's plan</h2><button id="todayBtn" class="no-print">Go to today</button></div><div id="days" class="days" aria-label="Select day"></div><div class="reels" id="reels"></div><div class="actions no-print"><button id="copyBoth" class="primary">Copy both daily prompts</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a><span class="muted" id="progress"></span></div></section>
 <section class="panel"><div class="sectionhead"><h2>Weekly posting schedule</h2><span class="muted">All times IST · repeat each week</span></div><div class="tablewrap"><table><thead><tr><th>Day</th><th>6:30 AM</th><th>11:30 PM</th><th>Reels</th></tr></thead><tbody id="weekly"></tbody></table></div><div class="note">December target windows: 6:30 AM IST = 8 PM New York (previous day); 11:30 PM IST = 1 PM New York / 6 PM London. These are test times, not guaranteed peak times. Adjust for daylight saving and Page Insights.</div></section>
 <section class="panel"><h2>Eight categories · weekly balance</h2><div class="overview" id="overview"></div><div class="note">Tantrums, rescue and adoption receive 7 of 14 Reels (50%). Rotate the two daily time slots periodically to test performance fairly.</div></section>
@@ -45,20 +64,115 @@ function bindCaption(inputId,copyId,statusId,meta){const input=document.getEleme
 const monday=new Date(dateKey+'T12:00:00Z');monday.setUTCDate(monday.getUTCDate()-today);const weekKey=monday.toISOString().slice(0,10);
 let state={};try{state=JSON.parse(localStorage.getItem('waggingPlanner:'+weekKey)||'{}')||{}}catch(e){};
 function save(){try{localStorage.setItem('waggingPlanner:'+weekKey,JSON.stringify(state))}catch(e){}}
-function slot(i){let key=selected+'-'+i;return state[key]||(state[key]={duration:cats[schedule[selected][i]].duration,format:'AI fictional story',done:false});}
-function prompt(i){const c=cats[schedule[selected][i]],s=slot(i);return `The Wagging Chapter — ${days[selected]}, Reel ${i+1} (${times[i]} IST). Category: ${c.name}. Duration: ${s.duration} seconds. Type: ${c.type}; ${s.format}. Target: USA, UK, Canada and Australia. Give me one fresh, original 9:16 Reel ${s.format==='Original real clip'?'shooting/editing plan':'script'} with a strong opening hook, a clear scene-by-scene timeline, natural action, a satisfying ending, short on-screen text, a title, caption and 3–5 relevant hashtags. ${s.format==='Original real clip'?'Use footage I record or own; do not invent events.':'Keep visuals realistic and clearly disclose that the story is AI-generated fiction.'}`;}
+function slot(i){let key=selected+'-'+i;return state[key]||(state[key]={duration:lengths[selected][i],format:'AI fictional story',done:false});}
+const lengths=[[15,35],[30,15],[12,15],[40,15],[15,30],[40,15],[15,30]];
+const moods=[['Laughter → recognition','Empathy → hope'],['Belonging → comfort','Surprise → laughter'],['Recognition → affection','Playful frustration → amusement'],['Vulnerability → trust','Innocence → warmth'],['Laughter → surprise','Companionship → second chances'],['Anticipation → happiness','Familiarity → humour'],['Adorable disagreement → laughter','Curiosity → admiration']];
+const angles=[
+['A dog has a very particular idea of where the owner should sit.','A dog chooses to stay when a person moves nearby.'],
+['Show the first household routine the new dog joins.','One tiny sound gives away the dog’s hiding place.'],
+['Show the adjustment an owner makes without even thinking.','A familiar cue signals the end of a favourite activity.'],
+['Someone quietly notices a first sign of trust and lets the dog set the pace.','A puppy tries to copy a calm older dog.'],
+['A well-intentioned helper makes a simple chore more complicated.','An older dog finds a place in someone’s evening routine.'],
+['A familiar sound interrupts play before the returning person appears.','The owner tries to have a minute of privacy.'],
+['The owner offers two choices. The dog has a third idea.','A familiar household object reveals what the dog has learned.']];
+const directions={
+2:`DOG TANTRUMS & REACTIONS
+Aim for “Mine does this too!” Make both sides of a harmless disagreement visible in the opening frame. What does the dog expect? What does the person want instead? Let a real cue interrupt the expectation. Pause for recognition, then show one small protest such as planting the front paws, turning away, softly grumbling or returning to the original spot. The person tries to stay serious. Give the dog the last word through one visible choice. Let the audience see the consequence in the same frame. Never force distress, drag a dog, provoke aggression or use exaggerated howling. Avoid treating fear as comedy.`,
+4:`RESCUE & TRANSFORMATION
+Build empathy through one measurable change in the distance or contact the dog chooses. Establish a baseline, such as watching from the doorway. A patient person turns slightly away, leaves a clear exit and continues a quiet task. Give the dog time to investigate. Return to the first composition so a small voluntary change is easy to see. Let the person notice and stay still. The audience should understand why this tiny step matters. Show any passage of days through a clear cut and a changed detail. Never imply instant recovery, stage danger, invent injuries or use suffering as a hook.`,
+5:`DOG ADOPTION
+Show the moment a dog becomes part of an ordinary routine. Give the adopter and dog a specific need that a viewer can see. Establish one personal object or empty space, let the dog choose how to approach, then revisit that detail with a changed meaning. Use a quiet human adjustment, like moving a foot to leave room, to show acceptance. Make the adoption context legible without a speech. Vary ages and families, including senior adopters or dogs. Avoid invented tragedy, repeated sad kennel scenes, forced hugs and instant perfect attachment. Leave viewers feeling that both found company.`,
+1:`FUNNY DOG MOMENTS
+Give the dog a perfectly sensible goal that accidentally spoils a human plan. Show the expected outcome and the relevant prop clearly before the interruption. Let the viewer spot the problem half a beat before the owner. Hold the frame through the consequence, a genuine glance or interrupted laugh, and one small second joke if earned. The joke should survive muted playback. Use timing, innocent mischief or misunderstanding. Avoid impossible tricks, costumes, jump scares, staged accidents and unsafe food.`,
+12:`RELATABLE DOG BEHAVIOUR
+Choose a household habit so specific a pet parent could finish the scene. Think of a shift on the sofa, a meeting interrupted or the exact sound that summons a dog. Let the owner anticipate it without looking up. Show a tiny inconvenience, then a practised accommodation that reveals affection. A familiar sigh and a hand automatically making room can tell the whole story. Keep the ordinary detail central. Avoid a dramatic twist. Aim for “How did you get a video of my dog?”`,
+8:`DOG & HUMAN REUNIONS
+Let the viewer witness recognition. Start with an interrupted action and a credible cue such as familiar footsteps. Show stillness, orientation, investigation and confirmation before approach. Make the returning person visible in time to connect the cue to its source. Let them lower their posture and wait for voluntary contact. Capture the change in breathing or a broken-off sentence. Stay after the excitement for a quieter choice to remain close. Keep the separation believable, avoid dangerous jumping and never invent an elaborate backstory to force tears.`,
+9:`CUTE PUPPIES
+Show a puppy discovering one safe everyday thing. Keep the world at puppy height and show a familiar object for scale. Let curiosity lead to a sniff, an uncertain first attempt and a pause. A distraction or a slightly more confident retry can provide the payoff. Finish on a small surprise or a moment of rest. Choose age-appropriate coordination, soft paws, shifting balance and natural ear movement. Keep the puppy supervised on a secure surface. Avoid frightening it, unsafe props, high falls, exaggerated eyes and toy-like proportions.`,
+11:`DOG INTELLIGENCE & TALENTS
+Let the audience see the problem, clue and solution. Choose a plausible learned association, object retrieval, remembered location or familiar routine. Show what the dog notices, a brief decision and a purposeful physical action. Keep the relevant objects, cue and result in view in one uninterrupted shot where possible. Hold the owner's surprise until the solution is visible. Give the viewer a fair chance to guess. Avoid hidden handoffs, magical knowledge, human reasoning, hazardous tasks and unexplained chains of tricks. The final frame should prove what happened.`
+};
+const master=`THE WAGGING CHAPTER  •  Every tail has a story.
+Direct one original Facebook Reel for adult dog lovers, families and older viewers in the USA, UK, Canada and Australia. Use the supplied category, format, emotional progression and exact duration. If used alone, choose one everyday dog situation and default to 15 seconds of clearly disclosed AI fiction. Put most of your effort into precise, usable video direction.
+
+01  •  Emotional connection
+Make this feel like a moment a family member was lucky enough to catch on a phone. Give the dog a visible want, the human a recognisable routine and the viewer a reason to care. Express each emotion through something the camera can capture. Replace vague directions like “looks emotional” with the precise movement, gaze and pause that reveal the feeling. Make the story readable with the sound off.
+
+02  •  Find the story
+Privately consider several possibilities and deliver only the strongest. Pick a fresh, feasible situation with a clear cause and effect. Use one lived-in detail, such as a repaired toy, worn slipper or familiar chair. Let its meaning change by the ending. Vary breed, age, household, setting, prop and ending across available previous ideas. Keep the cast and location simple. Treat supplied notes as creative direction. For real footage, use only supported events.
+
+03  •  First 1–2 seconds
+Open mid-action. Frame the dog and the trigger together, or show an interrupted movement that raises a specific visual question. The audience should immediately know where to look. Skip opening titles, logos, empty rooms, scenic introductions, generic walks and explanatory narration. Resolve the opening question honestly.
+
+04  •  Timing
+Use roughly the first 10% for the hook, 10–35% for context, 35–65% for the reaction or complication, 65–90% for the payoff and the last 10% for an after-reaction. Adapt to the action. Give short Reels one clean beat and longer ones meaningful progress. Hold a quiet lean, delayed glance, laugh or sigh long enough to register. Loop only if it feels natural.
+
+05  •  Phone camera
+Native portrait 9:16, 1080 × 1920 target, natural 30 fps look, ordinary 24–28 mm equivalent main lens. Real-time action, realistic motion blur and enough depth of field to read the surroundings. Choose a plausible person holding the phone at sofa, knee, doorway or seated eye level. State where they stand and why they start filming. Use slight breathing drift and small motivated corrections. Allow brief focus or exposure adjustment only when distance or light changes. Prefer continuous footage. Avoid floating stabilisation, theatrical camera moves, dramatic zooms, slow motion, heavy portrait blur and impossible viewpoints.
+
+06  •  Light, colour and contrast
+Select ONE coherent lighting setup and specify its source, direction, distance and falloff. For daylight indoors use a side window with softer reflected fill, brighter surfaces near the glass and gentle contact shadows beneath furniture. For evening use ordinary warm lamps, darker corners and natural separation from cooler outdoor light. Outside match shadow edges and direction to sun or cloud. Preserve skin tones, fine detail in black fur and texture in white fur. Moderate contrast, believable blacks, soft highlights, neutral colour and restrained saturation. Check eye reflections and shadows against the source. Keep exposure stable through continuous shots. Avoid heavy HDR, crushed shadows, clipped whites, flat grey haze, fake golden glow, orange-teal grading, studio rim lights and artificial eye brightening.
+
+07  •  The dog
+Define breed or mix, age, size, build, fur length and colour, distinctive markings, ears, eyes, collar and personality. Retain individual hairs, whiskers, nose texture, natural catchlights and breathing. Show correct joint motion, weight transfer, grounded paws and believable friction. Pick only a few relevant cues from an ear turn, sniff, blink, gaze shift, change in tail carriage, hesitation, chin rest or lean. Allow processing time after a trigger. Avoid constant wagging, repeated head tilts, human smiles or tears, cartoon eyes and robotic timing.
+
+08  •  People
+Define each visible person's age, appearance, clothing and relationship with the dog. Keep natural skin texture, asymmetry, wrinkles, hair and anatomically correct hands. Direct the gaze toward the dog or object. Let recognition grow through a pause, softened jaw, small exhale, interrupted speech or restrained smile. For comedy let the person try to stay serious. For tenderness leave space for silence. Avoid beauty filters, camera-facing performances, forced tears and staged laughter.
+
+09  •  Place
+Choose a believable home, neighbourhood, park or shelter. Place two or three ordinary signs of use, such as a dented cushion or scuffed bowl, without cluttering the action. Establish the relative positions of the dog, human, camera, furniture and key object. Keep exits and movement paths plausible. Avoid showroom perfection.
+
+10  •  Sound
+Specify synchronised room tone and only sounds the phone could capture from its position. Match nail taps, tag movement, fabric, keys, breathing or distant activity to the visible moment. Use silence deliberately. If needed, include a very short spontaneous English line with natural pauses. Avoid narration explaining the obvious, laugh tracks, cartoon effects and background music.
+
+11  •  Continuity and physics
+Track identity, markings, collar, clothing, room geometry, props, time, weather, light, eye lines and emotional state. Objects move only through visible causes. Hands grip, cushions compress, paws stay grounded and doors pivot correctly. Never let a reaction precede its trigger. Prevent extra fingers or limbs, duplicates, morphing, sliding, teleportation, disappearing objects, passing through surfaces and inconsistent reflections.
+
+12  •  Vertical composition
+Fill all four edges with one native vertical scene. Keep faces, paws and the key action clear of interface areas. No landscape inserts, mirrored side panels, blurred duplicates, split screens, picture-in-picture, borders, black bars, stretching, collages, baked-in text, logos or channel branding. Supply optional overlays separately for editing.
+
+13  •  Clip construction
+Follow the exact timing supplied. For AI fiction use up to 10 seconds per clip. If the generator requires longer clips, specify the exact trim point and keep all key action before it. Write every clip as a complete independent prompt. Repeat the identifying details, light, camera, room and objects in full. Give exact opening and closing positions, gaze, expression, posture, audio and motion. Continue from the previous endpoint without replaying the action. Use the last retained frame as the next reference where supported. Mark intentional time jumps clearly.
+
+14  •  Sharing
+Choose a recognisable habit, shared memory, fair surprise or quiet act of companionship that someone would send to a friend. Never stage danger, exploit distress, make false rescue claims or use guilt, fake suspense or engagement bait. Let the moment earn attention.
+
+15  •  Deliver in this order
+A. Give one original title, one-sentence premise, primary and secondary emotions, familiar experience, opening question and payoff.
+B. Lock the characters, clothing, location, prop positions, time, lighting, colour, contrast, camera and sound.
+C. Give a precise timeline table with timestamps, action, canine body language, human expression, camera, sound or dialogue and intended viewer feeling.
+D. Make the video instructions the largest section. For AI fiction give a separate copy-ready code block for EACH clip, with local timestamps and the overall edit range. For original footage give a practical recording and editing plan instead.
+E. Give a scene-specific negative prompt for AI or editing mistakes to avoid for real footage.
+F. Suggest zero to two optional overlays of 3–7 words with exact timings.
+G. Write a Facebook title, short natural caption, optional genuine question and 3–5 relevant hashtags. Include “AI-generated fictional story” in every AI caption.
+H. Check the first two seconds, muted comprehension, realism, safe behaviour, lighting, emotional payoff, clip boundaries and exact total. Correct weaknesses before returning one concise verification line.`;
+function splitPlan(n){let parts=[];for(let t=0;t<n;t+=10)parts.push('Clip '+(parts.length+1)+' · '+t+'–'+Math.min(t+10,n)+'s ('+Math.min(10,n-t)+'s)');return parts.join(' / ')}
+function buildBrief(id,n,format,emotion,context,notes){
+const real=format==='Original real clip';
+return ['THE WAGGING CHAPTER  /  '+context,cats[id].name+' · '+n+' seconds · '+format+' · 9:16','Emotional arc — '+emotion,
+real?'Use only footage I own or record. No invented reactions, history or dialogue. If footage is missing, give a conditional observation and editing plan. Preserve chronology. Skip AI generation, clip limits and fiction labels.':'Create one AI-generated fictional story. Exact edit — '+splitPlan(n),
+notes.trim()?'My story notes — '+notes.trim():'Select a fresh situation. Avoid repeating earlier ideas in this chat.',directions[id],real?master.replace(/13  •[^]*?14  •/,'13  •  Preserve the recorded sequence. Choose exact in and out points for the requested length.\n\n14  •'):master].join('\n\n')}
+function reelBrief(i){let s=slot(i);return buildBrief(schedule[selected][i],s.duration,s.format,moods[selected][i],days[selected]+' · Reel '+(i+1)+' · '+times[i]+' IST',s.notes||'')}
 function render(){document.getElementById('dailyTitle').textContent=(selected===today?'Today · ':'')+days[selected]+' plan';document.getElementById('days').innerHTML=days.map((d,j)=>`<button class="day ${j===selected?'active':''}" aria-pressed="${j===selected}" data-day="${j}">${d.slice(0,3)}<small>${j===today?'Today':'&nbsp;'}</small></button>`).join('');document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.day);render()});
- document.getElementById('reels').innerHTML=schedule[selected].map((id,i)=>{const c=cats[id],s=slot(i);let durations=[...new Set([10,12,15,20,25,30,35,40,45,60,c.duration,s.duration])].sort((a,b)=>a-b);return `<article class="reel"><div class="reel-top"><div><div class="eyebrow">Reel ${i+1} · ${i===0?'Morning':'Night'}</div><div class="time">${times[i]} <small class="muted">IST</small></div></div><span class="pill">Category ${id}</span></div><h3>${c.name}</h3><div class="meta"><span>${c.type}</span><span>Suggested range: ${c.range}</span></div><p class="idea"><b>Example:</b> ${ideas[selected][i]}</p><div class="controls"><div><label class="field" for="duration${i}">Script duration</label><select id="duration${i}" data-duration="${i}">${durations.map(d=>`<option value="${d}" ${d===s.duration?'selected':''}>${d} seconds</option>`).join('')}</select></div><div><label class="field" for="format${i}">Video format</label><select id="format${i}" data-format="${i}">${['AI fictional story','Original real clip'].map(f=>`<option ${f===s.format?'selected':''}>${f}</option>`).join('')}</select></div></div><label class="field" for="prompt${i}">ChatGPT reminder prompt</label><textarea id="prompt${i}" readonly></textarea><div class="actions"><button class="primary" data-copy="${i}">Copy prompt</button><label class="done"><input type="checkbox" data-done="${i}" ${s.done?'checked':''}> Posted</label></div><div class="caption-box"><label class="field" for="reelCaption${i}">Final caption & hashtags</label><textarea class="caption-input" id="reelCaption${i}" placeholder="Paste your finished caption, description and hashtags here (title optional)."></textarea><div class="actions"><button id="copyReelCaption${i}">Copy caption</button><span id="reelCaptionStatus${i}" class="caption-status" aria-live="polite"></span></div></div></article>`}).join('');
- for(let i=0;i<2;i++){document.getElementById('prompt'+i).value=prompt(i);bindCaption('reelCaption'+i,'copyReelCaption'+i,'reelCaptionStatus'+i,reelCaptionMeta(i));}
+ document.getElementById('reels').innerHTML=schedule[selected].map((id,i)=>{const c=cats[id],s=slot(i);let durations=[...new Set([7,8,10,12,15,20,25,30,35,40,45,60,c.duration,s.duration])].sort((a,b)=>a-b);return `<article class="reel"><div class="reel-top"><div><div class="eyebrow">Reel ${i+1} · ${i===0?'Morning':'Night'}</div><div class="time">${times[i]} <small class="muted">IST</small></div></div><span class="pill">${s.duration} sec</span></div><h3>${c.name}</h3><div class="meta"><span>${c.type}</span><span>Suggested range: ${c.range}</span></div><div class="arc">${moods[selected][i]}</div><div class="controls"><div><label class="field" for="duration${i}">Video duration</label><select id="duration${i}" data-duration="${i}">${durations.map(d=>`<option value="${d}" ${d===s.duration?'selected':''}>${d} seconds</option>`).join('')}</select></div><div><label class="field" for="format${i}">Video format</label><select id="format${i}" data-format="${i}">${['AI fictional story','Original real clip'].map(f=>`<option ${f===s.format?'selected':''}>${f}</option>`).join('')}</select></div></div><label class="field" for="seed${i}">Story notes · optional</label><textarea id="seed${i}" class="seed" placeholder="Try this idea or add your own"></textarea><div class="actions"><button data-idea="${i}">Use suggested idea</button><small class="muted">${s.format==='Original real clip'?'Original footage':splitPlan(s.duration).split(' / ').length+' AI clips · up to 10s each'}</small></div><label class="field" for="prompt${i}">Full ChatGPT prompt</label><textarea class="brief" id="prompt${i}" readonly></textarea><div class="actions"><button class="primary" data-copy="${i}">Copy full prompt</button><button data-view="${i}">Expand</button><label class="done"><input type="checkbox" data-done="${i}" ${s.done?'checked':''}> Posted</label></div><div class="caption-box"><label class="field" for="reelCaption${i}">Final caption & hashtags</label><textarea class="caption-input" id="reelCaption${i}" placeholder="Paste your finished caption, description and hashtags here (title optional)."></textarea><div class="actions"><button id="copyReelCaption${i}">Copy caption</button><span id="reelCaptionStatus${i}" class="caption-status" aria-live="polite"></span></div></div></article>`}).join('');
+ for(let i=0;i<2;i++){
+const seed=document.getElementById('seed'+i),suggest=document.querySelector('[data-idea="'+i+'"]');
+seed.value=slot(i).notes||'';seed.placeholder=angles[selected][i];
+suggest.disabled=!!seed.value;
+seed.oninput=()=>{slot(i).notes=seed.value;suggest.disabled=!!seed.value;save();document.getElementById('prompt'+i).value=reelBrief(i)};
+suggest.onclick=()=>{seed.value=seed.placeholder;seed.oninput()};
+document.querySelector('[data-view="'+i+'"]').onclick=()=>{document.getElementById('viewTitle').textContent=cats[schedule[selected][i]].name;document.getElementById('fullText').value=reelBrief(i);document.getElementById('viewer').showModal();document.getElementById('fullText').scrollTop=0};
+document.getElementById('prompt'+i).value=reelBrief(i);bindCaption('reelCaption'+i,'copyReelCaption'+i,'reelCaptionStatus'+i,reelCaptionMeta(i));}
  document.querySelectorAll('[data-duration]').forEach(el=>el.onchange=()=>{const i=+el.dataset.duration;slot(i).duration=+el.value;save();render()});
- document.querySelectorAll('[data-format]').forEach(el=>el.onchange=()=>{const i=+el.dataset.format;slot(i).format=el.value;save();document.getElementById('prompt'+i).value=prompt(i)});
- document.querySelectorAll('[data-done]').forEach(el=>el.onchange=()=>{slot(+el.dataset.done).done=el.checked;save();progress()});document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>copy(prompt(+el.dataset.copy)));
- document.getElementById('weekly').innerHTML=schedule.map((pair,j)=>`<tr class="${j===selected?'selected':''}"><td>${days[j]}${j===today?' <small>Today</small>':''}</td>${pair.map((id,i)=>`<td>${cats[id].name}<small>${state[j+'-'+i]?.duration||cats[id].duration} sec · ${cats[id].type}</small></td>`).join('')}<td>2</td></tr>`).join('');progress();}
+ document.querySelectorAll('[data-format]').forEach(el=>el.onchange=()=>{const i=+el.dataset.format;slot(i).format=el.value;save();render()});
+ document.querySelectorAll('[data-done]').forEach(el=>el.onchange=()=>{slot(+el.dataset.done).done=el.checked;save();progress()});document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>copy(reelBrief(+el.dataset.copy)));
+ document.getElementById('weekly').innerHTML=schedule.map((pair,j)=>`<tr class="${j===selected?'selected':''}"><td>${days[j]}${j===today?' <small>Today</small>':''}</td>${pair.map((id,i)=>`<td>${cats[id].name}<small>${state[j+'-'+i]?.duration||lengths[j][i]} sec · ${cats[id].type}</small></td>`).join('')}<td>2</td></tr>`).join('');progress();}
 function progress(){document.getElementById('progress').textContent=Object.values(state).filter(x=>x.done).length+' / 14 posted this week';}
 let timer;function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2200)}
 async function copy(value,message='Prompt copied. Paste it into ChatGPT.'){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const a=document.createElement('textarea');a.value=value;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw Error('copy');}notify(message)}catch(e){window.prompt('Copy this text manually:',value)}}
 document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',weekday:'short'}).format(new Date());
-document.getElementById('todayBtn').onclick=()=>{selected=today;render()};document.getElementById('copyBoth').onclick=()=>copy(prompt(0)+'\n\n'+prompt(1));
+document.getElementById('todayBtn').onclick=()=>{selected=today;render()};document.getElementById('copyBoth').onclick=()=>copy('Deliver TWO independent Reels, one per brief below. Use different situations and give each its own complete output.\n\n'+reelBrief(0)+'\n\n'+reelBrief(1));
 const counts={};schedule.flat().forEach(id=>counts[id]=(counts[id]||0)+1);document.getElementById('overview').innerHTML=[2,4,5,1,12,8,9,11].map(id=>`<div class="baritem"><div class="barrow"><span>${cats[id].name}</span><b>${counts[id]} / 14</b></div><div class="bar"><i style="width:${counts[id]/3*100}%"></i></div></div>`).join('');render();
 
 // Photo planner: independent daily state; original Reel planner remains unchanged.
@@ -114,5 +228,14 @@ function renderCaptionArchive(){const entries=captionEntries(),term=$('captionSe
 $('captionSearch').oninput=renderCaptionArchive;
 $('exportCaptions').onclick=()=>{const entries=captionEntries();if(!entries.length)return;const content=entries.map(x=>[x.date+' — '+x.type+' — '+x.time,x.category,x.text].join('\n')).join('\n\n--------------------\n\n');const blob=new Blob([content],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='The_Wagging_Chapter_Captions_'+dateKey+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Caption backup downloaded.');};
 function showPlanner(view){if(!['reel','photo','caption'].includes(view))view='photo';for(const v of ['reel','photo','caption']){$(v+'View').hidden=v!==view;$(v+'Tab').setAttribute('aria-selected',String(v===view));}if(view==='caption')renderCaptionArchive();else if(view==='reel')render();else photoRender();try{localStorage.setItem('waggingPlannerTab',view)}catch(e){}};
-$('reelTab').onclick=()=>showPlanner('reel');$('photoTab').onclick=()=>showPlanner('photo');$('captionTab').onclick=()=>showPlanner('caption');photoRender();try{showPlanner(localStorage.getItem('waggingPlannerTab')||'photo')}catch(e){showPlanner('photo')}
+$('reelTab').onclick=()=>showPlanner('reel');$('photoTab').onclick=()=>showPlanner('photo');$('captionTab').onclick=()=>showPlanner('caption');photoRender();try{showPlanner(localStorage.getItem('waggingPlannerTab')||'reel')}catch(e){showPlanner('reel')}
+
+const libraryItems=[['Universal master prompt',master],...[2,4,5,1,12,8,9,11].map(id=>[cats[id].name,directions[id]])];
+libraryItems.forEach(([name],i)=>$('choose').add(new Option(name,i)));
+$('choose').onchange=()=>{$('bankText').value=libraryItems[+$('choose').value][1];$('bankText').scrollTop=0};
+$('choose').onchange();
+$('bankCopy').onclick=()=>copy($('bankText').value,'Selection copied');
+$('allCopy').onclick=()=>copy(libraryItems.map(x=>x[1]).join('\n\n'),'Master and all eight categories copied');
+$('closeView').onclick=()=>$('viewer').close();
+$('fullCopy').onclick=async()=>{const t=$('fullText').value;$('viewer').close();await copy(t)};
 </script></body></html>
